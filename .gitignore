@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/
+*.log
+chroma_db/
+uploaded_pdfs/
+.streamlit/secrets.toml
+.DS_Store
