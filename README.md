@@ -1,6 +1,6 @@
 # Multi-Agent Document Q&A System
 
-Upload PDF documents and ask questions about them in plain English. A router agent automatically decides whether to answer from your documents or fall back to a live web search — so you always get an answer, not just "that's not in the documents."
+Upload PDF documents and ask questions about them in plain English. A router agent automatically decides whether to answer from your documents or fall back to a live web search, so you always get an answer, not just "that's not in the documents."
 
 ## What this project does
 
@@ -8,7 +8,7 @@ Upload PDF documents and ask questions about them in plain English. A router age
 2. The system reads, chunks, and indexes them into a vector database
 3. You ask a question
 4. A router agent looks at your question and decides:
-   - **Is this about the uploaded documents?** → answer from the documents, with page-level citations
+   - **Is this about the uploaded documents?** → answer from the documents, with page level citations
    - **Is this general knowledge or something the documents don't cover?** → search the web and answer from that instead
 5. You get a clear answer, with sources shown when available
 
@@ -16,16 +16,16 @@ Upload PDF documents and ask questions about them in plain English. A router age
 
 - **Streamlit** (`main.py`) — the chat interface, document upload, and a toggle to switch between "documents only" mode and "multi-agent" mode
 - **FastAPI** (`app.py`) — the backend server with endpoints for uploading documents, listing/deleting them, and chatting
-- **`rag.py`** — handles everything document-related: reading PDFs, splitting them into chunks, storing them in a vector database (Chroma), and retrieving the most relevant chunks to answer a question
+- **`rag.py`** — handles everything document related: reading PDFs, splitting them into chunks, storing them in a vector database (Chroma), and retrieving the most relevant chunks to answer a question
 - **`multi_agent.py`** — the LangGraph agent that routes each question to the right place: the document search (RAG), or a live web search, depending on what's needed
 - **`langgraph_demo.py`** — a small practice exercise (not part of the main app) exploring how LangGraph routing works, using a "teacher / comedian / philosopher" persona picker
 
 ## Key features
 
 - **Automatic routing** — no need to tell the system whether to search your documents or the web; it figures that out for you
-- **Source citations** — every document-based answer tells you exactly which file and page it came from
+- **Source citations** — every document based answer tells you exactly which file and page it came from
 - **Smart caching** — if you ask a question you (or someone else) already asked in a similar way, it reuses the previous answer instead of calling the AI again
-- **Conversation memory** — follow-up questions can reference what was just discussed
+- **Conversation memory** — follow up questions can reference what was just discussed
 - **Safe fallback** — if the AI's structured response fails for any reason, the system automatically retries and falls back gracefully instead of crashing
 
 ## Before you start: things you need installed
@@ -68,7 +68,7 @@ This should automatically open your browser to `http://localhost:8501`.
 ## Using the app
 
 1. Upload a PDF using the sidebar
-2. Toggle **Multi-agent mode** on if you want the system to fall back to web search for questions your documents don't cover — leave it off if you only want strictly document-grounded answers
+2. Toggle **Multi-agent mode** on if you want the system to fall back to web search for questions your documents don't cover — leave it off if you only want strictly document grounded answers
 3. Ask your question
 4. Check the "Sources" section under each answer to see exactly where the information came from
 
